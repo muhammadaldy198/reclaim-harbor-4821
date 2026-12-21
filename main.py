@@ -182,7 +182,7 @@ class ReclaimBot:
                             spend = int((target - current) * equity)
                             headroom = int(0.25 * equity) - self.held_value(state, name)
                             spend = min(spend, max(headroom, 0), state.cash - committed)
-                            if spend > 0:
+                            if spend > 1_000_000:  # above the minimum notional
                                 orders.append({"side": "buy", "symbol": name,
                                                "notional_quote_units": spend,
                                                "max_slippage_bps": BUY_SLIP})
